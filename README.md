@@ -10,11 +10,21 @@
 
 ## Install
 
-### PHP (`0builddotdev/u`)
+### PHP ([`0builddotdev/u`](https://packagist.org/packages/0builddotdev/u))
+
+Requires PHP 8.1+.
 
 ```sh
-composer require 0builddotdev/u
+composer require 0builddotdev/u:dev-main
 ```
+
+With ztml:
+
+```sh
+composer require 0builddotdev/ztml:dev-main 0builddotdev/u:dev-main
+```
+
+Once release tags are published, drop `:dev-main`. Without Composer, `require 'u/php/u.php';` from a clone loads `U\U`.
 
 From a local clone:
 
@@ -23,15 +33,15 @@ composer config repositories.u path ../u
 composer require 0builddotdev/u:@dev
 ```
 
-Without Composer, `require 'u/php/u.php';` loads `U\U`.
-
 ### Go (`github.com/0builddotdev/u/go`)
 
+Requires Go 1.24+.
+
 ```sh
-go get github.com/0builddotdev/u/go
+go get github.com/0builddotdev/u/go@main
 ```
 
-(Tag Go releases as `go/v0.1.0` so `go get` finds the submodule.)
+Once a `go/v*` release tag is published, run `go get github.com/0builddotdev/u/go`.
 
 From a local clone:
 
@@ -44,13 +54,15 @@ go mod edit -require=github.com/0builddotdev/u/go@v0.0.0 -replace=github.com/0bu
 ### PHP (`0builddotdev/u`)
 
 ```php
+require __DIR__ . '/vendor/autoload.php';
+
 use U\U;
 use Ztml\Plugin;
 use Ztml\Views;
 
 $views = new Views(
-    '/app/views',
-    '/app/cache/ztml',
+    __DIR__ . '/views',
+    __DIR__ . '/cache/ztml',
     ['user' => $user],
     plugins: [
         new Plugin(
@@ -61,6 +73,8 @@ $views = new Views(
         ),
     ],
 );
+
+echo $views->render('home', ['name' => 'Ada', 'wide' => true]);
 ```
 
 ### Go (`github.com/0builddotdev/u/go`)
