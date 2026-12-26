@@ -863,6 +863,175 @@
       }
     ]
   },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The `<z-input-number>` component is a numeric field with decrement and increment buttons. Type a value, use the buttons, or use the arrow keys. Holding a button keeps stepping until you let go.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number aria-label=\"Quantity\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The <z-input-number> component is a numeric field with decrement and increment buttons. Type a value, use the buttons, or use the arrow keys. Holding a button keeps stepping until you let go.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a `name` attribute to submit the value with a form. The value is sent through a hidden input, and an empty field submits an empty string.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-number name=\"quantity\" form=\"my-form\"></z-input-number>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "To react to changes, listen for `z-input-number:input`. It fires when the committed value changes; `event.detail.value` holds the value as a string.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number id=\"quantity\"></z-input-number>\n\n<script>\n  document.getElementById('quantity').addEventListener('z-input-number:input', event => {\n    console.log(event.detail.value);\n  });\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Add a name attribute to submit the value with a form. The value is sent through a hidden input, and an empty field submits an empty string.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set the `value` attribute to start with a value. Leave it out to start empty; the field stays empty instead of showing 0.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number value=\"5\" aria-label=\"Guests\"></z-input-number>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number placeholder=\"Optional\" aria-label=\"Optional amount\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set the value attribute to start with a value. Leave it out to start empty; the field stays empty instead of showing 0.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `min` and `max` attributes set the allowed range. A button disables itself when its limit is reached, and Home and End jump to the limits. Typed values outside the range are clamped when the field loses focus or you press Enter.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number min=\"1\" max=\"10\" value=\"1\" aria-label=\"Tickets\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The min and max attributes set the allowed range. A button disables itself when its limit is reached, and Home and End jump to the limits. Typed values outside the range are clamped when the field loses focus or you press Enter.",
+      "id": "04-min-and-max",
+      "order": 4,
+      "title": "Min and max"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `step` attribute sets how much each press changes the value. Decimal steps also set how many decimal places are shown.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number step=\"0.5\" value=\"1.5\" aria-label=\"Hours\"></z-input-number>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number min=\"0\" max=\"1\" step=\"0.05\" value=\"0.25\" aria-label=\"Opacity\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Steps count from `min`, like the native `<input type=\"number\">`. With `min=\"2\"` and `step=\"5\"`, the allowed values are 2, 7, 12, and so on. If `max` is not one of them, the highest value you can reach is the last step below it.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "description": "The step attribute sets how much each press changes the value. Decimal steps also set how many decimal places are shown.",
+      "id": "05-step",
+      "order": 5,
+      "title": "Step"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `wheel` attribute to let the mouse wheel change the value. It only works while the field has focus, so scrolling the page never changes the value by accident.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number wheel min=\"0\" max=\"100\" value=\"50\" aria-label=\"Volume\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the wheel attribute to let the mouse wheel change the value. It only works while the field has focus, so scrolling the page never changes the value by accident.",
+      "id": "06-mouse-wheel",
+      "order": 6,
+      "title": "Mouse wheel"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a size modifier class to the `cls` attribute, next to `z-input-number`, to make the field smaller or larger.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number cls=\"z-input-number z-form-small\" aria-label=\"Small\"></z-input-number>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number aria-label=\"Default\"></z-input-number>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number cls=\"z-input-number z-form-large\" aria-label=\"Large\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add a size modifier class to the cls attribute, next to z-input-number, to make the field smaller or larger.",
+      "id": "07-size-modifiers",
+      "order": 7,
+      "title": "Size modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The field fills the width of its container. Wrap it in a narrower element for a compact stepper.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[w]\" style=\"--w: 9rem\">\n  <z-input-number min=\"1\" max=\"99\" value=\"1\" aria-label=\"Quantity\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The field fills the width of its container. Wrap it in a narrower element for a compact stepper.",
+      "id": "08-width",
+      "order": 8,
+      "title": "Width"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `disabled` attribute to disable the field and both buttons.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number disabled value=\"3\" aria-label=\"Quantity\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the disabled attribute to disable the field and both buttons.",
+      "id": "09-disable-input",
+      "order": 9,
+      "title": "Disable input"
+    }
+  ],
   "related": [
     "input-range",
     "form"

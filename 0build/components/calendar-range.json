@@ -1761,6 +1761,119 @@
       }
     ]
   },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The `<z-calendar-range>` component picks a start and an end date. Click the first day, then the last. While you pick the end, hovering or moving with the arrow keys previews the range. Clicking an earlier day than the start swaps them, and a third click starts a new range.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The <z-calendar-range> component picks a start and an end date. Click the first day, then the last. While you pick the end, hovering or moving with the arrow keys previews the range. Clicking an earlier day than the start swaps them, and a third click starts a new range.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a `name` attribute to submit the range with a form. It is sent as `name[]` twice: the start, then the end. Nothing is sent while only a start is picked.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-calendar-range name=\"stay\" form=\"my-form\"></z-calendar-range>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "To react to changes, listen for `z-calendar-range:change`. `event.detail` has `value` (`YYYY-MM-DD,YYYY-MM-DD`, empty while only a start is picked), `start`, and `end`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-calendar-range id=\"stay\"></z-calendar-range>\n\n<script>\n  document.getElementById('stay').addEventListener('z-calendar-range:change', event => {\n    const { value, start, end } = event.detail;\n\n    console.log(value, start, end);\n  });\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Add a name attribute to submit the range with a form. It is sent as name[] twice: the start, then the end. Nothing is sent while only a start is picked.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `value` to a start and end date separated by a comma. The calendar opens on the month of the start date. A reversed pair is sorted for you.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range value=\"2026-03-05,2026-03-12\"></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set value to a start and end date separated by a comma. The calendar opens on the month of the start date. A reversed pair is sorted for you.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "`disabled-dates`, `min`, and `max` work the same as on `<z-calendar>`. A range can never include a disabled date: if the second click would cross one, it starts a new range there instead.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range\n      view-date=\"2026-03-01\"\n      min=\"2026-03-02\"\n      max=\"2026-03-28\"\n      disabled-dates=\"2026-03-14,2026-03-15\"\n    ></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "disabled-dates, min, and max work the same as on <z-calendar>. A range can never include a disabled date: if the second click would cross one, it starts a new range there instead.",
+      "id": "04-disabled-dates",
+      "order": 4,
+      "title": "Disabled dates and limits"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `--z-cal-range-bg` on the calendar root through `stl` (its default part is `host-inner`). The band mixes it at `--z-cal-range-bg-o` (12% by default). The start and end days use the regular selected-day style.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range\n      value=\"2026-03-09,2026-03-20\"\n      stl=\"host-inner: --z-cal-range-bg: var(--z-success)\"\n    ></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set --z-cal-range-bg on the calendar root through stl.",
+      "id": "05-range-color",
+      "order": 5,
+      "title": "Range color"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Call `clear()` to remove the range, or set `value` to replace it. Both update the calendar and fire `z-calendar-range:change`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-calendar-range id=\"stay\" value=\"2026-03-05,2026-03-12\"></z-calendar-range>\n\n<script>\n  const stay = document.getElementById('stay');\n\n  stay.clear();\n  stay.value = '2026-04-01,2026-04-07';\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Call clear() to remove the range, or set value to replace it. Both update the calendar and fire z-calendar-range:change.",
+      "id": "06-clearing",
+      "order": 6,
+      "title": "Clearing the range"
+    }
+  ],
   "related": [
     "calendar",
     "input-date-range",

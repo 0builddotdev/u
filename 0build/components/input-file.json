@@ -677,6 +677,144 @@
       }
     ]
   },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The `<z-input-file>` component is headless: it ships no styles and renders whatever you put in its `template`. Mark the parts with data attributes and the component wires them up: `data-dropzone` receives dropped files, `data-browse` opens the file picker, and `data-list` gets one copy of the `item` template per file.",
+          "type": "text"
+        },
+        {
+          "md": "Inside the item template, `data-name`, `data-size`, and `data-type` are filled with the file's details, `data-preview` shows image files, and `data-remove` removes the file.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-file multiple cls=\"dragover: bg/o\">\n  <template data-fn=\"template\">\n    <div\n      class=\"display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded\"\n      style=\"\n        --gap: 2;\n        --p: 8;\n        --border-w: 2px;\n        --border: var(--z-border);\n        --border-o: var(--z-border-o);\n        --bg: var(--z-muted);\n        --bg-o: var(--z-muted-o);\n      \"\n      data-dropzone\n    >\n      <div>Drop files here</div>\n      <button type=\"button\" class=\"z-button z-button-default z-button-small\" data-browse>\n        Browse files\n      </button>\n    </div>\n    <ul data-list></ul>\n  </template>\n  <template data-fn=\"item\">\n    <li\n      class=\"display-flex items-center gap px py mt z-rounded bg/o\"\n      style=\"--gap: 3; --px: 3; --py: 2; --mt: 2; --bg: var(--z-muted); --bg-o: var(--z-muted-o)\"\n    >\n      <img class=\"size object-cover z-rounded\" style=\"--size: 10\" data-preview />\n      <span class=\"flex-1 min-w truncate\" style=\"--min-w: 0\" data-name></span>\n      <span class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\" data-size></span>\n      <button\n        type=\"button\"\n        class=\"display-inline-flex color cursor-pointer\"\n        style=\"--color: var(--z-muted-f)\"\n        data-remove\n      >\n        <z-icon icon=\"x\" decorative></z-icon>\n      </button>\n    </li>\n  </template>\n</z-input-file>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The <z-input-file> component is headless: it ships no styles and renders whatever you put in its template. Mark the parts with data attributes and the component wires them up: data-dropzone receives dropped files, data-browse opens the file picker, and data-list gets one copy of the item template per file.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Leave out `data-browse` and the dropzone becomes the button itself. Clicking it, or pressing Enter or Space while it has focus, opens the file picker. The component adds `role=\"button\"` and `tabindex=\"0\"` for you.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-file cls=\"dragover: bg/o\">\n  <template data-fn=\"template\">\n    <div\n      class=\"display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded cursor-pointer\"\n      style=\"\n        --gap: 2;\n        --p: 8;\n        --border-w: 2px;\n        --border: var(--z-border);\n        --border-o: var(--z-border-o);\n        --bg: var(--z-muted);\n        --bg-o: var(--z-muted-o);\n      \"\n      data-dropzone\n    >\n      <div>Click or drop a file</div>\n      <div class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\">One file, any type</div>\n    </div>\n  </template>\n</z-input-file>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Leave out data-browse and the dropzone becomes the button itself. Clicking it, or pressing Enter or Space while it has focus, opens the file picker. The component adds role=\"button\" and tabindex=\"0\" for you.",
+      "id": "02-dropzone-as-button",
+      "order": 2,
+      "title": "Dropzone as button"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Put an `<img data-preview>` in the item template to show image files. Previews use object URLs, which are released when the file is removed. For files that aren't images, the preview element is hidden.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-file multiple accept=\"image/*\" cls=\"dragover: bg/o\">\n  <template data-fn=\"template\">\n    <div\n      class=\"display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded cursor-pointer\"\n      style=\"\n        --gap: 2;\n        --p: 8;\n        --border-w: 2px;\n        --border: var(--z-border);\n        --border-o: var(--z-border-o);\n        --bg: var(--z-muted);\n        --bg-o: var(--z-muted-o);\n      \"\n      data-dropzone\n    >\n      <div>Click or drop images</div>\n    </div>\n    <ul\n      class=\"display-grid grid-cols sm:grid-cols gap mt\"\n      style=\"--grid-cols: 3; --sm-grid-cols: 5; --gap: 2; --mt: 3\"\n      data-list\n    ></ul>\n  </template>\n  <template data-fn=\"item\">\n    <li class=\"relative aspect-square overflow-hidden z-rounded\">\n      <img class=\"[w] [h] object-cover\" style=\"--w: 100%; --h: 100%\" data-preview />\n      <button\n        type=\"button\"\n        class=\"absolute top right display-inline-flex color filter cursor-pointer\"\n        style=\"\n          --top: 1;\n          --right: 1;\n          --color: #fff;\n          --filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));\n        \"\n        data-remove\n      >\n        <z-icon icon=\"x\" decorative></z-icon>\n      </button>\n    </li>\n  </template>\n</z-input-file>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Put an <img data-preview> in the item template to show image files. Previews use object URLs, which are released when the file is removed. For files that aren't images, the preview element is hidden.",
+      "id": "03-image-previews",
+      "order": 3,
+      "title": "Image previews"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `accept`, `max-size`, and `max-files` to limit what can be added. They are checked on drop as well as in the picker. Each refused file fires `z-input-file:reject` with the file and a reason: `accept`, `max-size`, `max-files`, or `duplicate`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-file\n  id=\"file-validation\"\n  multiple\n  accept=\".pdf,image/*\"\n  max-size=\"2mb\"\n  max-files=\"3\"\n  cls=\"dragover: bg/o\"\n>\n  <template data-fn=\"template\">\n    <div\n      class=\"display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded\"\n      style=\"\n        --gap: 2;\n        --p: 8;\n        --border-w: 2px;\n        --border: var(--z-border);\n        --border-o: var(--z-border-o);\n        --bg: var(--z-muted);\n        --bg-o: var(--z-muted-o);\n      \"\n      data-dropzone\n    >\n      <div>PDFs or images, up to 2 MB each, 3 files at most</div>\n      <button type=\"button\" class=\"z-button z-button-default z-button-small\" data-browse>\n        Browse files\n      </button>\n    </div>\n    <ul data-list></ul>\n  </template>\n  <template data-fn=\"item\">\n    <li\n      class=\"display-flex items-center gap px py mt z-rounded bg/o\"\n      style=\"--gap: 3; --px: 3; --py: 2; --mt: 2; --bg: var(--z-muted); --bg-o: var(--z-muted-o)\"\n    >\n      <img class=\"size object-cover z-rounded\" style=\"--size: 10\" data-preview />\n      <span class=\"flex-1 min-w truncate\" style=\"--min-w: 0\" data-name></span>\n      <span class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\" data-size></span>\n      <button\n        type=\"button\"\n        class=\"display-inline-flex color cursor-pointer\"\n        style=\"--color: var(--z-muted-f)\"\n        data-remove\n      >\n        <z-icon icon=\"x\" decorative></z-icon>\n      </button>\n    </li>\n  </template>\n</z-input-file>\n\n<p\n  class=\"z-text-small color mt\"\n  style=\"--color: var(--z-danger); --mt: 2\"\n  id=\"file-validation-error\"\n></p>\n\n<script>\n  const reasons = {\n    accept: 'is not a PDF or image',\n    'max-size': 'is larger than 2 MB',\n    'max-files': 'is over the 3-file limit',\n    duplicate: 'is already added',\n  };\n\n  document.getElementById('file-validation').addEventListener('z-input-file:reject', event => {\n    const { file, reason } = event.detail;\n\n    document.getElementById('file-validation-error').textContent =\n      `${file.name} ${reasons[reason]}.`;\n  });\n</script>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Use accept, max-size, and max-files to limit what can be added. They are checked on drop as well as in the picker. Each refused file fires z-input-file:reject with the file and a reason: accept, max-size, max-files, or duplicate.",
+      "id": "04-validation",
+      "order": 4,
+      "title": "Validation"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a `name` attribute to submit the files with a form. The component keeps a real `<input type=\"file\">` in sync, so a normal form post sends the files with no upload code. With `multiple`, the files are sent as `name[]`. Use `enctype=\"multipart/form-data\"` on the form, as with any file upload.",
+          "type": "text"
+        },
+        {
+          "code": "<form method=\"POST\" action=\"/upload\" enctype=\"multipart/form-data\">\n  <z-input-file name=\"attachments\" multiple>\n    <template data-fn=\"template\">\n      <button type=\"button\" data-browse>Choose files</button>\n    </template>\n  </z-input-file>\n\n  <button type=\"submit\">Upload</button>\n</form>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "To work with the files in JavaScript, listen for `z-input-file:input`. Its `event.detail.files` holds the selected `File` objects. The same list is available as the element's `files` property.",
+          "type": "text"
+        },
+        {
+          "code": "<script>\n  document.querySelector('z-input-file').addEventListener('z-input-file:input', event => {\n    console.log(event.detail.files);\n  });\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Add a name attribute to submit the files with a form. The component keeps a real <input type=\"file\"> in sync, so a normal form post sends the files with no upload code. With multiple, the files are sent as name[]. Use enctype=\"multipart/form-data\" on the form, as with any file upload.",
+      "id": "05-capturing-values",
+      "order": 5,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The component ships no CSS, so its drag state is a `cls` part. Classes in the `dragover` part are added to the dropzone while files are dragged over it. Pair them with variables on the dropzone, as with any utility: here `bg/o` reads `--bg` and `--bg-o`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-file cls=\"dragover: bg/o\">\n  <template data-fn=\"template\">\n    <div\n      class=\"p border-w border-dashed border/o z-rounded\"\n      style=\"\n        --p: 8;\n        --border-w: 2px;\n        --border: var(--z-border);\n        --border-o: var(--z-border-o);\n        --bg: var(--z-muted);\n        --bg-o: var(--z-muted-o);\n      \"\n      data-dropzone\n    >\n      Drop files here\n    </div>\n  </template>\n</z-input-file>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "For custom CSS outside utilities, the component also sets attributes: `data-dragover` on the dropzone and the wrapper while dragging, `data-has-files` and `data-count` on the wrapper, and `data-file-type` on each item.",
+          "type": "text"
+        }
+      ],
+      "description": "The component ships no CSS, so its drag state is a cls part. Classes in the dragover part are added to the dropzone while files are dragged over it.",
+      "id": "06-styling-states",
+      "order": 6,
+      "title": "Styling states"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `disabled` attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; dim the dropzone yourself with the `opacity` utility.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-file disabled>\n  <template data-fn=\"template\">\n    <div\n      class=\"display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded opacity\"\n      style=\"\n        --gap: 2;\n        --p: 8;\n        --border-w: 2px;\n        --border: var(--z-border);\n        --border-o: var(--z-border-o);\n        --bg: var(--z-muted);\n        --bg-o: var(--z-muted-o);\n        --opacity: 0.5;\n      \"\n      data-dropzone\n    >\n      <div>Uploads are closed</div>\n      <button type=\"button\" class=\"z-button z-button-default z-button-small\" data-browse>\n        Browse files\n      </button>\n    </div>\n  </template>\n</z-input-file>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the disabled attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; dim the dropzone yourself with the opacity utility.",
+      "id": "07-disable-input",
+      "order": 7,
+      "title": "Disable input"
+    }
+  ],
   "related": [
     "input-tag",
     "form"

@@ -15,58 +15,67 @@ declare(strict_types=1);
 $checkOnly = in_array('--check', array_slice($argv, 1), true);
 $root = dirname(__DIR__);
 
-// 1. Verify lockfile and manifest hashes.
+// 1. Verify lockfile hashes and ensure no unexpected component files exist.
 $lockPath = "$root/0build.lock.json";
-$manifestPath = "$root/0build/manifest.json";
-if (!is_file($lockPath) || !is_file($manifestPath)) {
-    fwrite(STDERR, "Missing 0build.lock.json or 0build/manifest.json\n");
+if (!is_file($lockPath)) {
+    fwrite(STDERR, "Missing 0build.lock.json\n");
     exit(1);
 }
 
 $lock = json_decode((string) file_get_contents($lockPath), true, flags: JSON_THROW_ON_ERROR);
-$manifestBytes = (string) file_get_contents($manifestPath);
-$gotManifest = hash('sha256', $manifestBytes);
-if (!hash_equals((string) ($lock['manifest'] ?? ''), $gotManifest)) {
-    fwrite(STDERR, "manifest.json SHA-256 mismatch against 0build.lock.json\n");
+$version = $lock['version'] ?? '';
+$lockFiles = $lock['files'] ?? null;
+if (!is_string($version) || $version === '' || !is_array($lockFiles)) {
+    fwrite(STDERR, "Invalid 0build.lock.json format\n");
     exit(1);
 }
 
-$manifest = json_decode($manifestBytes, true, flags: JSON_THROW_ON_ERROR);
-$manifestFiles = $manifest['files'] ?? [];
-
-$verifyFile = static function (string $manifestKey, string $path) use ($manifestFiles): string {
+$verifyFile = static function (string $relPath) use ($root, $lockFiles): string {
+    $path = "$root/0build/$relPath";
     if (!is_file($path)) {
         fwrite(STDERR, "Missing file: $path\n");
         exit(1);
     }
-    $want = $manifestFiles[$manifestKey] ?? null;
+    $want = $lockFiles[$relPath] ?? null;
     if (!is_string($want)) {
-        fwrite(STDERR, "Missing manifest hash for $manifestKey\n");
+        fwrite(STDERR, "Missing hash in 0build.lock.json for $relPath\n");
         exit(1);
     }
     $bytes = (string) file_get_contents($path);
     $got = hash('sha256', $bytes);
     if (!hash_equals($want, $got)) {
-        fwrite(STDERR, "SHA-256 mismatch for $manifestKey: want $want, got $got\n");
+        fwrite(STDERR, "SHA-256 mismatch for $relPath: want $want, got $got\n");
         exit(1);
     }
     return $bytes;
 };
 
-$runtimeBytes = $verifyFile('data/runtime.json', "$root/0build/runtime.json");
-$utilitiesBytes = $verifyFile('data/utilities.json', "$root/0build/utilities.json");
+$verifyFile('index.json');
+$runtimeBytes = $verifyFile('runtime.json');
+$utilitiesBytes = $verifyFile('utilities.json');
 
-$compFiles = glob("$root/0build/components/*.json") ?: [];
-sort($compFiles);
-if ($compFiles === []) {
-    fwrite(STDERR, "No component files in 0build/components/\n");
+$expectedCompFiles = [];
+foreach (array_keys($lockFiles) as $rel) {
+    if (str_starts_with($rel, 'components/') && str_ends_with($rel, '.json')) {
+        $expectedCompFiles[] = $rel;
+    }
+}
+sort($expectedCompFiles);
+
+$actualCompFiles = array_map(
+    static fn(string $p): string => 'components/' . basename($p),
+    glob("$root/0build/components/*.json") ?: [],
+);
+sort($actualCompFiles);
+
+if ($actualCompFiles !== $expectedCompFiles) {
+    fwrite(STDERR, "Component files in 0build/components/ do not match 0build.lock.json\n");
     exit(1);
 }
 
 $components = [];
-foreach ($compFiles as $path) {
-    $name = basename($path);
-    $bytes = $verifyFile("data/components/$name", $path);
+foreach ($expectedCompFiles as $rel) {
+    $bytes = $verifyFile($rel);
     $c = json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
     $tag = $c['tag'] ?? null;
     if (is_string($tag) && $tag !== '') {
@@ -103,7 +112,7 @@ foreach ($utilities['categories'] as $cat) {
             if (!empty($rule['scaled'])) {
                 $cls = ltrim($sel, '.');
                 if (!str_starts_with($cls, '[')) {
-                    $base = preg_replace('/\s.*$/', '', $cls);
+                    $base = (string) preg_replace('/\s.*$/', '', $cls);
                     $scaledSet[$base] = true;
                     if (!empty($rule['variables'])) {
                         $var = ltrim((string) $rule['variables'][0], '-');
@@ -129,7 +138,7 @@ $colorBases = array_keys($colorBaseSet);
 sort($colorBases);
 
 $tables = [
-    'version' => (string) $lock['version'],
+    'version' => $version,
     'colors' => $colors,
     'intensities' => $intensities,
     'breakpoints' => $breakpoints,

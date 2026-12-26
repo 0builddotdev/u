@@ -3,14 +3,16 @@
 declare(strict_types=1);
 
 /**
- * Pull 0build registry JSON into ./0build/ and write ./0build.lock.json.
- * Every copied file is verified against the SHA-256 hashes in manifest.json.
+ * Pull 0build's published registry JSON into ./0build/ and write
+ * ./0build.lock.json with SHA-256 hashes of every pulled file.
  *
- *   php tools/pull.php [--from=../../0build/registry/kit]
+ * Default source (listed in https://0build.dev/llms.txt):
+ *   https://0build.dev/registry
+ *
+ *   php tools/pull.php [--from=https://0build.dev/registry]
  */
 
-$root = dirname(__DIR__);
-$from = dirname($root, 2) . '/0build/registry/kit';
+$from = 'https://0build.dev/registry';
 foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--from=')) {
         $from = substr($arg, 7);
@@ -21,73 +23,99 @@ foreach (array_slice($argv, 1) as $arg) {
 }
 
 $from = rtrim($from, '/');
-$manifestPath = "$from/manifest.json";
-if (!is_file($manifestPath)) {
-    fwrite(STDERR, "manifest.json not found at $manifestPath\n");
-    exit(1);
-}
-
-$manifestBytes = file_get_contents($manifestPath);
-$manifest = json_decode((string) $manifestBytes, true, flags: JSON_THROW_ON_ERROR);
-$files = $manifest['files'] ?? [];
-$version = $manifest['version'] ?? '';
-if (!is_string($version) || $version === '' || !is_array($files)) {
-    fwrite(STDERR, "Invalid manifest.json format\n");
-    exit(1);
-}
-
+$isRemote = str_starts_with($from, 'http://') || str_starts_with($from, 'https://');
+$root = dirname(__DIR__);
 $dest = "$root/0build";
 $compDest = "$dest/components";
+
+$fetch = static function (string $name) use ($from, $isRemote): string {
+    $url = "$from/$name";
+    if ($isRemote) {
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => "User-Agent: 0build-u-pull/1\r\nAccept: application/json\r\n",
+                'timeout' => 30,
+            ],
+        ]);
+        $bytes = @file_get_contents($url, false, $ctx);
+    } else {
+        $bytes = is_file($url) ? @file_get_contents($url) : false;
+    }
+    if ($bytes === false || $bytes === '') {
+        fwrite(STDERR, "Failed to read $url\n");
+        exit(1);
+    }
+    return $bytes;
+};
+
+// Fetch index, runtime, and utilities first.
+$indexBytes = $fetch('index.json');
+$index = json_decode($indexBytes, true, flags: JSON_THROW_ON_ERROR);
+$version = $index['version'] ?? '';
+$components = $index['components'] ?? null;
+if (!is_string($version) || $version === '' || !is_array($components)) {
+    fwrite(STDERR, "Invalid index.json format\n");
+    exit(1);
+}
+
+$runtimeBytes = $fetch('runtime.json');
+json_decode($runtimeBytes, true, flags: JSON_THROW_ON_ERROR);
+$utilitiesBytes = $fetch('utilities.json');
+json_decode($utilitiesBytes, true, flags: JSON_THROW_ON_ERROR);
+
+// Only fetch web components (entries with a non-empty `tag`).
+$wcIds = [];
+foreach ($components as $entry) {
+    $id = $entry['id'] ?? null;
+    $tag = $entry['tag'] ?? null;
+    if (is_string($id) && $id !== '' && is_string($tag) && $tag !== '') {
+        $wcIds[] = $id;
+    }
+}
+sort($wcIds);
+if ($wcIds === []) {
+    fwrite(STDERR, "No web components found in index.json\n");
+    exit(1);
+}
+
+// Reset destination folders so no stale files remain.
 if (!is_dir($compDest) && !mkdir($compDest, 0775, true) && !is_dir($compDest)) {
     fwrite(STDERR, "Could not create $compDest\n");
     exit(1);
 }
-
-// Remove stale component files before copying fresh ones.
+if (is_file("$dest/manifest.json")) {
+    unlink("$dest/manifest.json");
+}
 foreach (glob("$compDest/*.json") ?: [] as $old) {
     unlink($old);
 }
 
-$copyAndVerify = static function (string $manifestKey, string $target) use ($from, $files): void {
-    $src = "$from/$manifestKey";
-    if (!is_file($src)) {
-        fwrite(STDERR, "Missing source file: $src\n");
-        exit(1);
-    }
-    $want = $files[$manifestKey] ?? null;
-    if (!is_string($want)) {
-        fwrite(STDERR, "Missing hash in manifest.json for $manifestKey\n");
-        exit(1);
-    }
-    $bytes = file_get_contents($src);
-    $got = hash('sha256', (string) $bytes);
-    if (!hash_equals($want, $got)) {
-        fwrite(STDERR, "SHA-256 mismatch for $manifestKey: want $want, got $got\n");
-        exit(1);
-    }
-    file_put_contents($target, $bytes);
+$hashes = [];
+$store = static function (string $relPath, string $bytes) use ($dest, &$hashes): void {
+    file_put_contents("$dest/$relPath", $bytes);
+    $hashes[$relPath] = hash('sha256', $bytes);
 };
 
-$copyAndVerify('data/runtime.json', "$dest/runtime.json");
-$copyAndVerify('data/utilities.json', "$dest/utilities.json");
+$store('index.json', $indexBytes);
+$store('runtime.json', $runtimeBytes);
+$store('utilities.json', $utilitiesBytes);
 
-$components = glob("$from/data/components/*.json") ?: [];
-sort($components);
-if ($components === []) {
-    fwrite(STDERR, "No component JSON files found in $from/data/components\n");
-    exit(1);
-}
-foreach ($components as $src) {
-    $name = basename($src);
-    $copyAndVerify("data/components/$name", "$compDest/$name");
+foreach ($wcIds as $id) {
+    $bytes = $fetch("$id.json");
+    json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
+    $store("components/$id.json", $bytes);
 }
 
-file_put_contents("$dest/manifest.json", $manifestBytes);
-$manifestHash = hash('sha256', (string) $manifestBytes);
+ksort($hashes);
 $lock = json_encode(
-    ['version' => $version, 'manifest' => $manifestHash],
+    [
+        'source' => $from,
+        'version' => $version,
+        'files' => $hashes,
+    ],
     JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES,
 ) . "\n";
 file_put_contents("$root/0build.lock.json", $lock);
 
-echo "Pulled 0build $version (" . count($components) . " component files, manifest sha256=$manifestHash)\n";
+echo "Pulled 0build $version from $from (" . count($wcIds) . " web components)\n";
