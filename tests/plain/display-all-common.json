@@ -1,0 +1,9 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "block inline-block inline inline-flex grid inline-grid hidden flow-root contents list-item table"
+  },
+  "out": {
+    "class": "display-block display-inline-block display-inline display-inline-flex display-grid display-inline-grid display-hidden display-flow-root display-contents display-list-item display-table"
+  }
+}

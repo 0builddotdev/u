@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "bg=rgb(1_2_3) color=oklch(0.5_0.2_30)/[25%] ring=var(--brand)/50"
+  },
+  "out": {
+    "class": "bg color/o ring/o",
+    "style": "--bg: rgb(1 2 3); --color: oklch(0.5 0.2 30); --color-o: 25%; --ring: var(--brand); --ring-o: 50%;"
+  }
+}

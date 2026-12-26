@@ -1,0 +1,16 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": [
+      "flex",
+      "p=4",
+      false,
+      null,
+      ""
+    ]
+  },
+  "out": {
+    "class": "display-flex p",
+    "style": "--p: 4;"
+  }
+}

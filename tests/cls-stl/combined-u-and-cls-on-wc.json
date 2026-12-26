@@ -1,0 +1,17 @@
+{
+  "tag": "z-select",
+  "in": {
+    "class": "orig",
+    "data-u": "p=4",
+    "cls": {
+      "button": {
+        "w-full": true
+      }
+    }
+  },
+  "out": {
+    "class": "orig p",
+    "cls": "button: w-full",
+    "style": "--p: 4;"
+  }
+}

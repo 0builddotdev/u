@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "md:divide-x=2 divide-y=1px"
+  },
+  "out": {
+    "class": "md:divide-x [divide-y]",
+    "style": "--md-border-w: 2; --border-w: 1px;"
+  }
+}

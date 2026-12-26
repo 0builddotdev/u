@@ -1,0 +1,11 @@
+{
+  "tag": "div",
+  "in": {
+    "class": "p  card  p",
+    "data-u": "p=4 card"
+  },
+  "out": {
+    "class": "p card",
+    "style": "--p: 4;"
+  }
+}

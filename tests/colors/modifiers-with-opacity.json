@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "dark:sm:bg:hover=pink-500/50"
+  },
+  "out": {
+    "class": "dark:sm:bg/o:hover",
+    "style": "--dark-sm-bg-hover: var(--color-pink-500); --dark-sm-bg-o-hover: 50%;"
+  }
+}

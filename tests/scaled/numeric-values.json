@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "p=4 m=-2 gap=0.5 w=.5"
+  },
+  "out": {
+    "class": "p m gap w",
+    "style": "--p: 4; --m: -2; --gap: 0.5; --w: .5;"
+  }
+}

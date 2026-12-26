@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "dark:dark:flex foo:bar=1 md:::flex :flex flex:"
+  },
+  "out": {
+    "class": "dark:dark:flex foo:bar md:::flex :flex flex:",
+    "style": "--foo-bar: 1;"
+  }
+}

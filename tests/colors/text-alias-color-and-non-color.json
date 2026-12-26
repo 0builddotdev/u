@@ -1,0 +1,10 @@
+{
+  "tag": "p",
+  "in": {
+    "data-u": "text=pink-500"
+  },
+  "out": {
+    "class": "color",
+    "style": "--color: var(--color-pink-500);"
+  }
+}

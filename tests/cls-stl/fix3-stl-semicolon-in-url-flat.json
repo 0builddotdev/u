@@ -1,0 +1,11 @@
+{
+  "tag": "z-select",
+  "in": {
+    "stl": [
+      "background: url(data:image/png;base64,abc)"
+    ]
+  },
+  "out": {
+    "stl": "background\\: url(data\\:image/png\\;base64,abc)"
+  }
+}

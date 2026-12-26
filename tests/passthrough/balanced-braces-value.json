@@ -1,0 +1,9 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "foo={a{b}}"
+  },
+  "out": {
+    "class": "foo={a{b}}"
+  }
+}

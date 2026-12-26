@@ -1,0 +1,21 @@
+{
+  "tag": "z-accordion",
+  "in": {
+    "cls": {
+      "base": true,
+      "icon": [
+        "size-4"
+      ]
+    },
+    "stl": {
+      "color: red": true,
+      "panel": [
+        "padding: 1rem"
+      ]
+    }
+  },
+  "out": {
+    "cls": "open: base; icon: size-4",
+    "stl": "host-inner: color\\: red; panel: padding\\: 1rem"
+  }
+}

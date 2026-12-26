@@ -1,0 +1,12 @@
+{
+  "tag": "z-select",
+  "in": {
+    "stl": [
+      "color: red",
+      "z-index: 1020"
+    ]
+  },
+  "out": {
+    "stl": "color\\: red\\; z-index\\: 1020"
+  }
+}

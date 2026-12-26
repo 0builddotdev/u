@@ -1,0 +1,17 @@
+{
+  "tag": "z-select",
+  "in": {
+    "cls": {
+      "a": true,
+      "b": false,
+      "c": null,
+      "d": ""
+    },
+    "stl": {
+      "x: 1": false
+    }
+  },
+  "out": {
+    "cls": "a"
+  }
+}

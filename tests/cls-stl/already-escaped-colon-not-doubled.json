@@ -1,0 +1,14 @@
+{
+  "tag": "z-select",
+  "in": {
+    "cls": {
+      "button": [
+        "md\\:flex",
+        "lg:grid"
+      ]
+    }
+  },
+  "out": {
+    "cls": "button: md\\:flex lg\\:grid"
+  }
+}

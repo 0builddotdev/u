@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "[shadow]=pink-500/40"
+  },
+  "out": {
+    "class": "[shadow]/o",
+    "style": "--shadow: var(--color-pink-500); --shadow-o: 40%;"
+  }
+}

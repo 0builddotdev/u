@@ -1,0 +1,27 @@
+{
+  "tag": "div",
+  "in": {
+    "cls": {
+      "button": {
+        "w-full": true
+      }
+    },
+    "stl": {
+      "dropdown": [
+        "color: red"
+      ]
+    }
+  },
+  "out": {
+    "cls": {
+      "button": {
+        "w-full": true
+      }
+    },
+    "stl": {
+      "dropdown": [
+        "color: red"
+      ]
+    }
+  }
+}

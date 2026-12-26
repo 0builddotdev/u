@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "p:before=2"
+  },
+  "out": {
+    "class": "p::before",
+    "style": "--p-before: 2;"
+  }
+}

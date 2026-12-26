@@ -1,0 +1,9 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "flex a;b c{d e}f hidden"
+  },
+  "out": {
+    "class": "display-flex display-hidden"
+  }
+}

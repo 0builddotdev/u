@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "border-t=red-500"
+  },
+  "out": {
+    "class": "border-t",
+    "style": "--border-t: var(--color-red-500);"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "tag": "section",
+  "in": {
+    "class": "card",
+    "style": "color: red",
+    "data-u": "md:flex bg=pink-500/50 p=4"
+  },
+  "out": {
+    "class": "card md:display-flex bg/o p",
+    "style": "--bg: var(--color-pink-500); --bg-o: 50%; --p: 4; color: red;"
+  }
+}

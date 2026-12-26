@@ -1,0 +1,10 @@
+{
+  "tag": "p",
+  "in": {
+    "data-u": "text=14px"
+  },
+  "out": {
+    "class": "text",
+    "style": "--text: 14px;"
+  }
+}

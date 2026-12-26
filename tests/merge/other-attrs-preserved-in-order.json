@@ -1,0 +1,13 @@
+{
+  "tag": "a",
+  "in": {
+    "id": "link",
+    "href": "/home",
+    "data-u": "flex"
+  },
+  "out": {
+    "id": "link",
+    "href": "/home",
+    "class": "display-flex"
+  }
+}

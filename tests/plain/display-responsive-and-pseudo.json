@@ -1,0 +1,9 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "md:flex dark:lg:grid:hover::before"
+  },
+  "out": {
+    "class": "md:display-flex dark:lg:display-grid:hover::before"
+  }
+}

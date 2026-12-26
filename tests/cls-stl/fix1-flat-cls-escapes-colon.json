@@ -1,0 +1,13 @@
+{
+  "tag": "z-select",
+  "in": {
+    "cls": [
+      "base",
+      "md:flex",
+      "dark:hover:bg"
+    ]
+  },
+  "out": {
+    "cls": "base md\\:flex dark\\:hover\\:bg"
+  }
+}

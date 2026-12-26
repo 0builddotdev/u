@@ -1,0 +1,13 @@
+{
+  "tag": "my-widget",
+  "in": {
+    "cls": {
+      "a": true
+    }
+  },
+  "out": {
+    "cls": {
+      "a": true
+    }
+  }
+}

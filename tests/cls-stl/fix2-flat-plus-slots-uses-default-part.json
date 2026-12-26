@@ -1,0 +1,15 @@
+{
+  "tag": "z-select",
+  "in": {
+    "cls": {
+      "base md:flex": true,
+      "dropdown": {
+        "w-full": true,
+        "hidden": false
+      }
+    }
+  },
+  "out": {
+    "cls": "button: base md\\:flex; dropdown: w-full"
+  }
+}

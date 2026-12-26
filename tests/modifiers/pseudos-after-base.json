@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "md:p:hover::after=4"
+  },
+  "out": {
+    "class": "md:p:hover::after",
+    "style": "--md-p-hover-after: 4;"
+  }
+}

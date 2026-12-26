@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "space-x=4 scroll-mt=8 translate-x=50%"
+  },
+  "out": {
+    "class": "space-x scroll-mt [translate-x]",
+    "style": "--space-x: 4; --scroll-mt: 8; --translate-x: 50%;"
+  }
+}

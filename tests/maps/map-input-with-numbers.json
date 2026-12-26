@@ -1,0 +1,20 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": {
+      "flex gap=2": true,
+      "color=red-500": true,
+      "bg": "pink-500",
+      "p": 4,
+      "gap": 0.5,
+      "m": 0,
+      "off": false,
+      "empty": "",
+      "nil": null
+    }
+  },
+  "out": {
+    "class": "display-flex gap color bg p m",
+    "style": "--gap: 0.5; --color: var(--color-red-500); --bg: var(--color-pink-500); --p: 4; --m: 0;"
+  }
+}

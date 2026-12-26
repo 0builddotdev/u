@@ -1,0 +1,311 @@
+{
+    "version": "0.9.4",
+    "colors": [
+        "red",
+        "orange",
+        "amber",
+        "yellow",
+        "lime",
+        "green",
+        "emerald",
+        "teal",
+        "cyan",
+        "sky",
+        "blue",
+        "indigo",
+        "violet",
+        "purple",
+        "fuchsia",
+        "pink",
+        "rose",
+        "slate",
+        "gray",
+        "zinc",
+        "neutral",
+        "stone",
+        "taupe",
+        "mauve",
+        "mist",
+        "olive"
+    ],
+    "intensities": [
+        50,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        950
+    ],
+    "breakpoints": [
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl"
+    ],
+    "pseudoClasses": [
+        "hover",
+        "active",
+        "focus",
+        "focus-visible",
+        "focus-within",
+        "target",
+        "checked",
+        "disabled",
+        "group-hover"
+    ],
+    "pseudoElements": [
+        "before",
+        "after"
+    ],
+    "display": {
+        "block": "display-block",
+        "inline-block": "display-inline-block",
+        "inline": "display-inline",
+        "flex": "display-flex",
+        "inline-flex": "display-inline-flex",
+        "table": "display-table",
+        "inline-table": "display-inline-table",
+        "table-caption": "display-table-caption",
+        "table-cell": "display-table-cell",
+        "table-column": "display-table-column",
+        "table-column-group": "display-table-column-group",
+        "table-footer-group": "display-table-footer-group",
+        "table-header-group": "display-table-header-group",
+        "table-row-group": "display-table-row-group",
+        "table-row": "display-table-row",
+        "flow-root": "display-flow-root",
+        "grid": "display-grid",
+        "inline-grid": "display-inline-grid",
+        "contents": "display-contents",
+        "list-item": "display-list-item",
+        "hidden": "display-hidden"
+    },
+    "scaled": [
+        "basis",
+        "border-spacing",
+        "border-spacing-x",
+        "border-spacing-y",
+        "bottom",
+        "divide-x",
+        "divide-y",
+        "end",
+        "gap",
+        "gap-x",
+        "gap-y",
+        "h",
+        "indent",
+        "inset",
+        "inset-x",
+        "inset-y",
+        "leading",
+        "left",
+        "m",
+        "max-h",
+        "max-w",
+        "mb",
+        "me",
+        "min-h",
+        "min-w",
+        "ml",
+        "mr",
+        "ms",
+        "mt",
+        "mx",
+        "my",
+        "p",
+        "pb",
+        "pe",
+        "pl",
+        "pr",
+        "ps",
+        "pt",
+        "px",
+        "py",
+        "right",
+        "scroll-m",
+        "scroll-mb",
+        "scroll-me",
+        "scroll-ml",
+        "scroll-mr",
+        "scroll-ms",
+        "scroll-mt",
+        "scroll-mx",
+        "scroll-my",
+        "scroll-p",
+        "scroll-pb",
+        "scroll-pe",
+        "scroll-pl",
+        "scroll-pr",
+        "scroll-ps",
+        "scroll-pt",
+        "scroll-px",
+        "scroll-py",
+        "size",
+        "space-x",
+        "space-y",
+        "start",
+        "top",
+        "translate",
+        "translate-x",
+        "translate-y",
+        "translate-z",
+        "w"
+    ],
+    "scaledVar": {
+        "divide-x": "border-w",
+        "divide-y": "border-w"
+    },
+    "colorBases": [
+        "accent",
+        "bg",
+        "border",
+        "border-b",
+        "border-e",
+        "border-l",
+        "border-r",
+        "border-s",
+        "border-t",
+        "border-x",
+        "border-y",
+        "caret",
+        "color",
+        "decoration",
+        "fill",
+        "from",
+        "inset-ring",
+        "outline",
+        "ring",
+        "shadow",
+        "stroke",
+        "to",
+        "via"
+    ],
+    "components": {
+        "z-accordion": {
+            "cls": "open",
+            "stl": "host-inner"
+        },
+        "z-calendar": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-calendar-range": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-chart": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-cmd": {
+            "cls": "dialog",
+            "stl": "dialog"
+        },
+        "z-dialog": {
+            "cls": "dialog",
+            "stl": "dialog"
+        },
+        "z-drawer": {
+            "cls": "drawer",
+            "stl": "drawer"
+        },
+        "z-drop": {
+            "cls": "drop",
+            "stl": "drop"
+        },
+        "z-filter": {
+            "cls": "active",
+            "stl": "host-inner"
+        },
+        "z-icon": {
+            "cls": "svg",
+            "stl": "svg"
+        },
+        "z-input-date": {
+            "cls": "button",
+            "stl": "button"
+        },
+        "z-input-date-range": {
+            "cls": "button",
+            "stl": "button"
+        },
+        "z-input-file": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-input-number": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-input-pin": {
+            "cls": "wrapper",
+            "stl": "wrapper"
+        },
+        "z-input-range": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-input-tag": {
+            "cls": "wrapper",
+            "stl": "wrapper"
+        },
+        "z-input-time": {
+            "cls": "container",
+            "stl": "container"
+        },
+        "z-kv": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-lightbox": {
+            "cls": "overlay",
+            "stl": "overlay"
+        },
+        "z-lsh": {
+            "cls": "button",
+            "stl": "button"
+        },
+        "z-rte": {
+            "cls": "host-inner",
+            "stl": "host-inner"
+        },
+        "z-scroll": {
+            "cls": "default",
+            "stl": "host-inner"
+        },
+        "z-scrollspy": {
+            "cls": "default",
+            "stl": "host-inner"
+        },
+        "z-select": {
+            "cls": "button",
+            "stl": "button"
+        },
+        "z-slider": {
+            "cls": "active",
+            "stl": "host-inner"
+        },
+        "z-slideshow": {
+            "cls": "active",
+            "stl": "host-inner"
+        },
+        "z-sortable": {
+            "cls": "custom",
+            "stl": "host-inner"
+        },
+        "z-sticky": {
+            "cls": "active",
+            "stl": "host-inner"
+        },
+        "z-switcher": {
+            "cls": "active",
+            "stl": "host-inner"
+        }
+    }
+}

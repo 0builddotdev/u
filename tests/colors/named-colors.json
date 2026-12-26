@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "bg=white color=black border=transparent fill=current stroke=inherit"
+  },
+  "out": {
+    "class": "bg color border fill stroke",
+    "style": "--bg: var(--color-white); --color: var(--color-black); --border: transparent; --fill: currentColor; --stroke: inherit;"
+  }
+}

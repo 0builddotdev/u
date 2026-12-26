@@ -1,0 +1,12 @@
+{
+  "tag": "div",
+  "in": {
+    "class": "keep",
+    "style": "a: b",
+    "data-u": ""
+  },
+  "out": {
+    "class": "keep",
+    "style": "a: b"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "p=1px w=100% m=auto h=var(--h)"
+  },
+  "out": {
+    "class": "[p] [w] [m] [h]",
+    "style": "--p: 1px; --w: 100%; --m: auto; --h: var(--h);"
+  }
+}

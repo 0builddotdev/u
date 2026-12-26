@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "bg=color-mix(in_oklab,_var(--a)_50%,_transparent)"
+  },
+  "out": {
+    "class": "bg",
+    "style": "--bg: color-mix(in oklab, var(--a) 50%, transparent);"
+  }
+}

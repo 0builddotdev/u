@@ -1,0 +1,11 @@
+{
+  "tag": "div",
+  "in": {
+    "style": "color: red;",
+    "data-u": "p=4"
+  },
+  "out": {
+    "style": "--p: 4; color: red;",
+    "class": "p"
+  }
+}

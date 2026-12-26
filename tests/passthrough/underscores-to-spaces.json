@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "linear=to_right_in_oklab grid-cols=repeat(3,_1fr)"
+  },
+  "out": {
+    "class": "linear grid-cols",
+    "style": "--linear: to right in oklab; --grid-cols: repeat(3, 1fr);"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "border/o=#fff/50%"
+  },
+  "out": {
+    "class": "border/o",
+    "style": "--border: #fff; --border-o: 50%;"
+  }
+}

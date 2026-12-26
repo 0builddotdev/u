@@ -1,0 +1,15 @@
+{
+    "name": "0build/u",
+    "description": "0build utility shorthand compiler and web component cls/stl formatter",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["0build", "css", "utilities", "templates"],
+    "require": {
+        "php": "^8.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "U\\": "src/"
+        }
+    }
+}

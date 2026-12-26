@@ -1,0 +1,11 @@
+{
+  "tag": "z-select",
+  "in": {
+    "cls": "button: w-full md\\:flex",
+    "stl": "dropdown: z-index\\: 1020"
+  },
+  "out": {
+    "cls": "button: w-full md\\:flex",
+    "stl": "dropdown: z-index\\: 1020"
+  }
+}

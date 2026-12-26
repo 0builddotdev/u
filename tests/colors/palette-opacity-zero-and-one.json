@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "bg=red-500/0 color=blue-500/1"
+  },
+  "out": {
+    "class": "bg/o color/o",
+    "style": "--bg: var(--color-red-500); --bg-o: 0%; --color: var(--color-blue-500); --color-o: 100%;"
+  }
+}

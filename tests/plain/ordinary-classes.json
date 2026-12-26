@@ -1,0 +1,9 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "card w-full md:flex-row"
+  },
+  "out": {
+    "class": "card w-full md:flex-row"
+  }
+}

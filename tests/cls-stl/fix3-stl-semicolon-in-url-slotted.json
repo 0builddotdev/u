@@ -1,0 +1,14 @@
+{
+  "tag": "z-select",
+  "in": {
+    "stl": {
+      "dropdown": [
+        "background: url(data:image/png;base64,abc)",
+        "content: \";\""
+      ]
+    }
+  },
+  "out": {
+    "stl": "dropdown: background\\: url(data\\:image/png\\;base64,abc)\\; content\\: \"\\;\""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "hover:md:dark:flex before:sm:p=4"
+  },
+  "out": {
+    "class": "dark:md:display-flex:hover sm:p::before",
+    "style": "--sm-p-before: 4;"
+  }
+}

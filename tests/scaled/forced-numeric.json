@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "*m=var(--gap) md:*p=var(--s)"
+  },
+  "out": {
+    "class": "m md:p",
+    "style": "--m: var(--gap); --md-p: var(--s);"
+  }
+}

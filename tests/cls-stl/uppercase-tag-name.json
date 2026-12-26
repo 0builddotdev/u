@@ -1,0 +1,14 @@
+{
+  "tag": "Z-SELECT",
+  "in": {
+    "cls": {
+      "button": {
+        "w-full": true,
+        "md:flex": true
+      }
+    }
+  },
+  "out": {
+    "cls": "button: w-full md\\:flex"
+  }
+}

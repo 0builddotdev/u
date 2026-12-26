@@ -1,0 +1,10 @@
+{
+  "tag": "div",
+  "in": {
+    "data-u": "bg=#fff color=#ff00aa80 border=#123456/50%"
+  },
+  "out": {
+    "class": "bg color border/o",
+    "style": "--bg: #fff; --color: #ff00aa80; --border: #123456; --border-o: 50%;"
+  }
+}

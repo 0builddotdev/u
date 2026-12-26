@@ -1,0 +1,18 @@
+{
+  "tag": "z-select",
+  "in": {
+    "cls": {
+      "1bad": [
+        "x"
+      ],
+      "button": [
+        "ok",
+        "bad;tok",
+        "ok"
+      ]
+    }
+  },
+  "out": {
+    "cls": "button: ok"
+  }
+}
