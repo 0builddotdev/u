@@ -79,9 +79,15 @@ foreach ($expectedCompFiles as $rel) {
     $c = json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
     $tag = $c['tag'] ?? null;
     if (is_string($tag) && $tag !== '') {
+        $defaultCls = $c['parts']['defaultClsTarget'] ?? null;
+        $defaultStl = $c['parts']['defaultStlTarget'] ?? null;
+        if (!is_string($defaultCls) || $defaultCls === '' || !is_string($defaultStl) || $defaultStl === '') {
+            fwrite(STDERR, "Component $tag is missing defaultClsTarget or defaultStlTarget in $rel\n");
+            exit(1);
+        }
         $components[$tag] = [
-            'cls' => $c['parts']['defaultClsTarget'] ?? null,
-            'stl' => $c['parts']['defaultStlTarget'] ?? null,
+            'cls' => $defaultCls,
+            'stl' => $defaultStl,
         ];
     }
 }

@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "bg=color-mix(in_srgb,var(--a),red)/50 color=oklch(0.5_0.2_30_/_50%)/20"}, "out": {"class": "bg/o color/o", "style": "--bg: color-mix(in srgb,var(--a),red); --bg-o: 50%; --color: oklch(0.5 0.2 30 / 50%); --color-o: 20%;"}}

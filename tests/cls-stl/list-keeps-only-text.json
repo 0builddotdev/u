@@ -1,0 +1,1 @@
+{"tag": "z-select", "in": {"cls": ["a", ["b"], true, 5, null]}, "out": {"cls": "a"}}

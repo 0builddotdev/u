@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "grid=a=b bg/o/o=white"}, "out": {"class": "grid bg/o/o", "style": "--grid: a=b; --bg-o-o: white;"}}

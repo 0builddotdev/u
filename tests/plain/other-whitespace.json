@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "flex\n\tp=4\fgap=2\r"}, "out": {"class": "display-flex p gap", "style": "--p: 4; --gap: 2;"}}

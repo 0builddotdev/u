@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "sm:md:p=1 hover:focus:p=1"}, "out": {"class": "sm:md:p hover:focus:p", "style": "--sm-md-p: 1; --hover-focus-p: 1;"}}

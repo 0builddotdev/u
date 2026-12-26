@@ -79,6 +79,14 @@ if ($wcIds === []) {
     exit(1);
 }
 
+// Download and validate all component files before touching ./0build/.
+$compBytes = [];
+foreach ($wcIds as $id) {
+    $bytes = $fetch("$id.json");
+    json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
+    $compBytes[$id] = $bytes;
+}
+
 // Reset destination folders so no stale files remain.
 if (!is_dir($compDest) && !mkdir($compDest, 0775, true) && !is_dir($compDest)) {
     fwrite(STDERR, "Could not create $compDest\n");
@@ -101,9 +109,7 @@ $store('index.json', $indexBytes);
 $store('runtime.json', $runtimeBytes);
 $store('utilities.json', $utilitiesBytes);
 
-foreach ($wcIds as $id) {
-    $bytes = $fetch("$id.json");
-    json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
+foreach ($compBytes as $id => $bytes) {
     $store("components/$id.json", $bytes);
 }
 

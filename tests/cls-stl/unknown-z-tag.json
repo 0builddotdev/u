@@ -1,0 +1,1 @@
+{"tag": "z-foo", "in": {"cls": {"button": ["a"]}, "stl": ["b: c"]}, "out": {"cls": {"button": ["a"]}, "stl": ["b: c"]}}

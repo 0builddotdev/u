@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": {"flex gap": 2}}, "out": {"class": "display-flex gap", "style": "--gap: 2;"}}

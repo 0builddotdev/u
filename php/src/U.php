@@ -12,7 +12,7 @@ namespace U;
  */
 final class U
 {
-    public const VERSION = '0.1.0-draft';
+    public const VERSION = '0.1.0';
     public const OBUILD_VERSION = TablesData::DATA['version'];
     public const ON = ['data-u', 'cls', 'stl'];
     public const WITH = ['class', 'style'];
@@ -166,19 +166,27 @@ final class U
                     }
                 }
             } elseif (is_string($value)) {
-                $k = self::trimWs((string) $key);
+                $parts = self::splitWs((string) $key);
                 $v = self::trimWs($value);
-                if ($k !== '' && $v !== '') {
-                    $tokens[] = $k . '=' . $v;
+                if ($parts !== [] && $v !== '') {
+                    $last = array_pop($parts);
+                    foreach ($parts as $tok) {
+                        $tokens[] = $tok;
+                    }
+                    $tokens[] = $last . '=' . $v;
                 }
             } elseif (is_int($value) || is_float($value)) {
                 $f = (float) $value;
                 if (!is_finite($f)) {
                     continue;
                 }
-                $k = self::trimWs((string) $key);
-                if ($k !== '') {
-                    $tokens[] = $k . '=' . self::formatNumber($f);
+                $parts = self::splitWs((string) $key);
+                if ($parts !== []) {
+                    $last = array_pop($parts);
+                    foreach ($parts as $tok) {
+                        $tokens[] = $tok;
+                    }
+                    $tokens[] = $last . '=' . self::formatNumber($f);
                 }
             }
         }
@@ -217,9 +225,8 @@ final class U
             if (
                 $key === ''
                 || $value === ''
-                || preg_match('/[;{}]/', $key) === 1
+                || str_contains($key, ';')
                 || str_contains($value, ';')
-                || !self::balancedBraces($value)
             ) {
                 continue;
             }
@@ -235,8 +242,8 @@ final class U
             }
 
             // 5. Colors.
-            $lookup = (string) preg_replace('#/o$#', '', $base);
-            $isColorProp = isset(self::$colorBaseSet[$lookup]) || $lookup === 'text' || $lookup === '[shadow]';
+            $lookup = (string) preg_replace('#/o$#D', '', $base);
+            $isColorProp = isset(self::$colorBaseSet[$lookup]) || $lookup === 'text';
             if ($isColorProp) {
                 $color = self::color($value);
                 if ($color !== null) {
@@ -259,7 +266,7 @@ final class U
 
             // 7. Scaled properties.
             if (isset(self::$scaledSet[$base])) {
-                $numeric = $forced || preg_match('/^-?\d*\.?\d+$/', $value) === 1;
+                $numeric = $forced || preg_match('/^-?\d*\.?\d+$/D', $value) === 1;
                 $classes[] = $pre . ($numeric ? $base : '[' . $base . ']') . $post;
                 $varBase = $scaledVar[$base] ?? $base;
                 $vars[self::varName($pre . $varBase . $post)] = $value;
@@ -366,21 +373,6 @@ final class U
         return '--' . trim($slug, '-');
     }
 
-    private static function balancedBraces(string $value): bool
-    {
-        $depth = 0;
-        $len = strlen($value);
-        for ($i = 0; $i < $len; $i++) {
-            $c = $value[$i];
-            if ($c === '{') {
-                $depth++;
-            } elseif ($c === '}' && --$depth < 0) {
-                return false;
-            }
-        }
-        return $depth === 0;
-    }
-
     /** @return array{0: string, 1: ?string}|null */
     private static function color(string $value): ?array
     {
@@ -404,11 +396,12 @@ final class U
         }
 
         if (
-            preg_match('/^([a-z]+)-(\d+)$/', $base, $m) === 1
+            preg_match('/^([a-z]+)-(\d+)$/D', $base, $m) === 1
             && isset(self::$colorSet[$m[1]])
             && isset(self::$intensitySet[(int) $m[2]])
         ) {
-            return ["var(--color-{$m[1]}-{$m[2]})", $alpha];
+            $intensity = (int) $m[2];
+            return ["var(--color-{$m[1]}-{$intensity})", $alpha];
         }
 
         if (self::isRawColor($base)) {
@@ -421,7 +414,7 @@ final class U
     private static function isRawColor(string $value): bool
     {
         return preg_match(
-            '/^(#[0-9a-f]{3,8}|(?:rgb|hsl|oklch|oklab|color-mix|var)\((?:[^()]+|\([^()]*\))+\))$/i',
+            '/^(#[0-9a-f]{3,8}|(?:rgb|hsl|oklch|oklab|color-mix|var)\((?:[^()]++|\([^()]*+\))++\))$/iD',
             $value,
         ) === 1;
     }
@@ -432,18 +425,34 @@ final class U
         if (str_starts_with($raw, '[') && str_ends_with($raw, ']')) {
             $raw = self::trimWs(substr($raw, 1, -1));
         }
-        if (preg_match('/^var\(--[a-z0-9-]+\)$/i', $raw) === 1) {
+        if (preg_match('/^var\(--[a-z0-9-]+\)$/iD', $raw) === 1) {
             return $raw;
         }
-        if (preg_match('/^(\d+(?:\.\d+)?|\.\d+)(%?)$/', $raw, $m) !== 1) {
+        if (preg_match('/^(\d+(?:\.\d+)?|\.\d+)(%?)$/D', $raw, $m) !== 1) {
             return null;
         }
-        $num = (float) $m[1];
-        $pct = $m[2] === '' && $num <= 1.0 ? round($num * 100.0, 4) : $num;
-        if ($pct > 100.0) {
+        [$int, $frac] = explode('.', $m[1]) + [1 => ''];
+        $int = ltrim($int, '0');
+        $atMostOne = $int === '' || ($int === '1' && trim($frac, '0') === '');
+        if ($m[2] === '' && $atMostOne) {
+            $f2 = str_pad($frac, 2, '0');
+            $int = ltrim($int . substr($f2, 0, 2), '0');
+            $frac = substr($f2, 2);
+        }
+        if (strlen($int) > 3) {
             return null;
         }
-        return rtrim(rtrim(number_format($pct, 4, '.', ''), '0'), '.') . '%';
+        $whole = $int === '' ? 0 : (int) $int;
+        $f5 = str_pad(substr($frac, 0, 5), 5, '0');
+        $scaled = $whole * 10000 + (int) substr($f5, 0, 4) + ($f5[4] >= '5' ? 1 : 0);
+        if ($scaled > 1000000) {
+            return null;
+        }
+        $intOut = intdiv($scaled, 10000);
+        $fracOut = $scaled % 10000;
+        return $fracOut === 0
+            ? $intOut . '%'
+            : $intOut . '.' . rtrim(sprintf('%04d', $fracOut), '0') . '%';
     }
 
     /** @param array<string, string> $vars */
@@ -509,7 +518,7 @@ final class U
         foreach ($input as $key => $value) {
             if (is_array($value)) {
                 $slotName = (string) $key;
-                if (preg_match('/^[a-z][a-z0-9_-]*$/i', $slotName) === 1) {
+                if (preg_match('/^[a-z][a-z0-9_-]*$/iD', $slotName) === 1) {
                     $slots[$slotName] = self::collectEntries($value);
                 }
                 continue;
@@ -673,25 +682,37 @@ final class U
     }
 
     /** ECMAScript Number::toString form for finite doubles. */
-    private static function formatNumber(float $f): string
+    private static function formatNumber(float $value): string
     {
-        if ($f == 0.0) {
-            return '0';
+        if ($value == 0.0) {
+            return '0'; // covers -0
         }
-        $abs = abs($f);
-        if ($abs >= 1e-6 && $abs < 1e21) {
-            $s = sprintf('%.17g', $f);
-            if (!str_contains($s, 'e') && !str_contains($s, 'E')) {
-                return $s;
-            }
-            $s = number_format($f, 12, '.', '');
-            return rtrim(rtrim($s, '0'), '.');
+        $sign = $value < 0 ? '-' : '';
+        $abs = abs($value);
+
+        // The shortest digits, with abs = 0.digits * 10^n.
+        [$mantissa, $exponent] = explode('E', sprintf('%.*H', -1, $abs)) + [1 => '0'];
+        [$whole, $fraction] = explode('.', $mantissa) + [1 => ''];
+        $all = $whole . $fraction;
+        $digits = ltrim($all, '0');
+        $n = strlen($whole) + (int) $exponent - (strlen($all) - strlen($digits));
+        $digits = rtrim($digits, '0');
+        $k = strlen($digits);
+
+        if ($k <= $n && $n <= 21) {
+            return $sign . $digits . str_repeat('0', $n - $k);
         }
-        $s = sprintf('%.16e', $f);
-        [$mant, $exp] = explode('e', $s);
-        $mant = rtrim(rtrim($mant, '0'), '.');
-        $sign = $exp[0];
-        $digits = ltrim(substr($exp, 1), '0');
-        return $mant . 'e' . $sign . ($digits === '' ? '0' : $digits);
+        if (0 < $n && $n <= 21) {
+            return $sign . substr($digits, 0, $n) . '.' . substr($digits, $n);
+        }
+        if (-6 < $n && $n <= 0) {
+            return $sign . '0.' . str_repeat('0', -$n) . $digits;
+        }
+        $exponent = $n - 1;
+        $e = ($exponent >= 0 ? 'e+' : 'e-') . abs($exponent);
+        if ($k === 1) {
+            return $sign . $digits . $e;
+        }
+        return $sign . $digits[0] . '.' . substr($digits, 1) . $e;
     }
 }

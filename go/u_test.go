@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"io"
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -175,4 +176,61 @@ func marshalOrdered(m *OrderedMap) string {
 	}
 	b.WriteByte('}')
 	return b.String()
+}
+
+func TestNumericTypes(t *testing.T) {
+	m := NewMap()
+	m.Set("a", float32(0.1))
+	m.Set("b", float32(-0.0))
+	m.Set("c", float32(math.NaN()))
+	m.Set("d", math.Inf(1))
+	m.Set("e", int8(-1))
+	m.Set("f", int16(2))
+	m.Set("g", int32(3))
+	m.Set("h", int64(9007199254740993))
+	m.Set("i", uint(4))
+	m.Set("j", uint8(5))
+	m.Set("k", uint16(6))
+	m.Set("l", uint32(7))
+	m.Set("m", uint64(8))
+	m.Set("n", uintptr(9))
+
+	in := NewMap()
+	in.Set("data-u", m)
+
+	got := Tag("p", in)
+	if len(got) != 2 {
+		t.Fatalf("got %d attrs, want 2: %+v", len(got), got)
+	}
+	wantClass := "a b e f g h i j k l m n"
+	wantStyle := "--a: 0.1; --b: 0; --e: -1; --f: 2; --g: 3; --h: 9007199254740992; --i: 4; --j: 5; --k: 6; --l: 7; --m: 8; --n: 9;"
+	if got[0].Name != "class" || got[0].Value != wantClass {
+		t.Fatalf("class = %#v, want %q", got[0], wantClass)
+	}
+	if got[1].Name != "style" || got[1].Value != wantStyle {
+		t.Fatalf("style = %#v, want %q", got[1], wantStyle)
+	}
+}
+
+func TestOpacityEdgeCases(t *testing.T) {
+	cases := []struct {
+		raw  string
+		want string
+		ok   bool
+	}{
+		{"1.00000000000000001", "1%", true},
+		{"0.9999999", "100%", true},
+		{"100.00004%", "100%", true},
+		{"100.00005%", "", false},
+		{"999999999999999999999999", "", false},
+		{"4.55925", "4.5593%", true},
+		{"0.0461645", "4.6165%", true},
+		{"0.2560515", "25.6052%", true},
+	}
+	for _, tc := range cases {
+		got, ok := opacityPercent(tc.raw)
+		if ok != tc.ok || got != tc.want {
+			t.Errorf("opacityPercent(%q) = (%q, %v), want (%q, %v)", tc.raw, got, ok, tc.want, tc.ok)
+		}
+	}
 }

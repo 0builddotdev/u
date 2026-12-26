@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "bg=#FFF/50 color=RGB(1,2,3)/50 fill=#ff/50 stroke=#123456789/50"}, "out": {"class": "bg/o color/o fill stroke", "style": "--bg: #FFF; --bg-o: 50%; --color: RGB(1,2,3); --color-o: 50%; --fill: #ff/50; --stroke: #123456789/50;"}}

@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	Version          = "0.1.0-draft"
+	Version          = "0.1.0"
 	ZeroBuildVersion = tableZeroBuildVersion
 )
 
@@ -33,10 +33,10 @@ var (
 	reNonAlnum   = regexp.MustCompile(`[^A-Za-z0-9]+`)
 	reNumeric    = regexp.MustCompile(`^-?\d*\.?\d+$`)
 	rePalette    = regexp.MustCompile(`^([a-z]+)-(\d+)$`)
-	reRawColor   = regexp.MustCompile(`(?i)^(?:#[0-9a-f]{3,8}|(?:rgb|hsl|oklch|oklab|color-mix|var)\((?:[^()]+|\([^()]*\))+\))$`)
-	reOpacityVar = regexp.MustCompile(`(?i)^var\(--[a-z0-9-]+\)$`)
+	reRawColor   = regexp.MustCompile(`^(?:#[0-9A-Fa-f]{3,8}|(?:[Rr][Gg][Bb]|[Hh][Ss][Ll]|[Oo][Kk][Ll][Cc][Hh]|[Oo][Kk][Ll][Aa][Bb]|[Cc][Oo][Ll][Oo][Rr]-[Mm][Ii][Xx]|[Vv][Aa][Rr])\((?:[^()]+|\([^()]*\))+\))$`)
+	reOpacityVar = regexp.MustCompile(`^[Vv][Aa][Rr]\(--[A-Za-z0-9-]+\)$`)
 	reOpacityNum = regexp.MustCompile(`^(\d+(?:\.\d+)?|\.\d+)(%?)$`)
-	reSlotName   = regexp.MustCompile(`(?i)^[a-z][a-z0-9_-]*$`)
+	reSlotName   = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_-]*$`)
 	reColonRuns  = regexp.MustCompile(`:+`)
 )
 
@@ -86,6 +86,7 @@ func (m *OrderedMap) Keys() []string {
 func (m *OrderedMap) Len() int { return len(m.keys) }
 
 // Tag rewrites start-tag attributes for a single HTML element (SPEC §1).
+// Lists in attrs (for data-u, cls, and stl) must be []any, and maps must implement Map.
 func Tag(tag string, attrs Map) []Attr {
 	if attrs == nil {
 		return nil
@@ -214,21 +215,19 @@ func uTokens(raw any) []string {
 					}
 				}
 			case string:
-				tk := trimWs(k)
+				parts := splitWs(k)
 				tv := trimWs(ev)
-				if tk != "" && tv != "" {
-					tokens = append(tokens, tk+"="+tv)
+				if len(parts) > 0 && tv != "" {
+					tokens = append(tokens, parts[:len(parts)-1]...)
+					tokens = append(tokens, parts[len(parts)-1]+"="+tv)
 				}
-			case float64:
-				if math.IsNaN(ev) || math.IsInf(ev, 0) {
-					continue
-				}
-				if tk := trimWs(k); tk != "" {
-					tokens = append(tokens, tk+"="+formatNumber(ev))
-				}
-			case int:
-				if tk := trimWs(k); tk != "" {
-					tokens = append(tokens, tk+"="+strconv.Itoa(ev))
+			default:
+				if f, ok := numberToFloat64(val); ok {
+					parts := splitWs(k)
+					if len(parts) > 0 {
+						tokens = append(tokens, parts[:len(parts)-1]...)
+						tokens = append(tokens, parts[len(parts)-1]+"="+formatNumber(f))
+					}
 				}
 			}
 		}
@@ -263,7 +262,7 @@ func compileU(tokens []string) ([]string, orderedVars) {
 		// 3. Key=value token.
 		key := token[:eq]
 		value := token[eq+1:]
-		if key == "" || value == "" || strings.ContainsAny(key, ";{}") || strings.ContainsRune(value, ';') || !balancedBraces(value) {
+		if key == "" || value == "" || strings.ContainsRune(key, ';') || strings.ContainsRune(value, ';') {
 			continue
 		}
 		// 4. Parse key and forced numeric prefix `*`.
@@ -277,7 +276,7 @@ func compileU(tokens []string) ([]string, orderedVars) {
 		}
 		// 5. Colors.
 		lookup := strings.TrimSuffix(base, "/o")
-		if tableColorBases[lookup] || lookup == "text" || lookup == "[shadow]" {
+		if tableColorBases[lookup] || lookup == "text" {
 			if css, alpha, ok := parseColor(value); ok {
 				prop := lookup
 				if lookup == "text" {
@@ -425,22 +424,6 @@ func varName(name string) string {
 	return "--" + strings.Trim(reNonAlnum.ReplaceAllString(name, "-"), "-")
 }
 
-func balancedBraces(value string) bool {
-	depth := 0
-	for i := 0; i < len(value); i++ {
-		switch value[i] {
-		case '{':
-			depth++
-		case '}':
-			depth--
-			if depth < 0 {
-				return false
-			}
-		}
-	}
-	return depth == 0
-}
-
 func parseColor(value string) (css, alpha string, ok bool) {
 	if reRawColor.MatchString(value) {
 		return strings.ReplaceAll(value, "_", " "), "", true
@@ -481,21 +464,50 @@ func opacityPercent(raw string) (string, bool) {
 	if m == nil {
 		return "", false
 	}
-	num, err := strconv.ParseFloat(m[1], 64)
+	intPart, fracPart, _ := strings.Cut(m[1], ".")
+	intPart = strings.TrimLeft(intPart, "0")
+	atMostOne := intPart == "" || (intPart == "1" && strings.Trim(fracPart, "0") == "")
+	if m[2] == "" && atMostOne {
+		if len(fracPart) < 2 {
+			fracPart += strings.Repeat("0", 2-len(fracPart))
+		}
+		intPart = strings.TrimLeft(intPart+fracPart[:2], "0")
+		fracPart = fracPart[2:]
+	}
+	if len(intPart) > 3 {
+		return "", false
+	}
+	whole := 0
+	if intPart != "" {
+		var err error
+		whole, err = strconv.Atoi(intPart)
+		if err != nil {
+			return "", false
+		}
+	}
+	f5 := fracPart
+	if len(f5) > 5 {
+		f5 = f5[:5]
+	} else if len(f5) < 5 {
+		f5 += strings.Repeat("0", 5-len(f5))
+	}
+	frac4, err := strconv.Atoi(f5[:4])
 	if err != nil {
 		return "", false
 	}
-	pct := num
-	if m[2] == "" && num <= 1.0 {
-		pct = math.Round(num*100.0*1e4) / 1e4
+	scaled := whole*10000 + frac4
+	if f5[4] >= '5' {
+		scaled++
 	}
-	if pct > 100.0 {
+	if scaled > 1000000 {
 		return "", false
 	}
-	s := strconv.FormatFloat(pct, 'f', 4, 64)
-	s = strings.TrimRight(s, "0")
-	s = strings.TrimRight(s, ".")
-	return s + "%", true
+	intOut, fracOut := scaled/10000, scaled%10000
+	if fracOut == 0 {
+		return strconv.Itoa(intOut) + "%", true
+	}
+	fracStr := strings.TrimRight(fmt.Sprintf("%04d", fracOut), "0")
+	return fmt.Sprintf("%d.%s%%", intOut, fracStr), true
 }
 
 func mergeStyles(vars orderedVars, existing string) string {
@@ -739,6 +751,43 @@ func asciiLower(s string) string {
 		b.WriteByte(c)
 	}
 	return b.String()
+}
+
+func numberToFloat64(v any) (float64, bool) {
+	switch n := v.(type) {
+	case float64:
+		return n, !math.IsNaN(n) && !math.IsInf(n, 0)
+	case float32:
+		f64 := float64(n)
+		if math.IsNaN(f64) || math.IsInf(f64, 0) {
+			return 0, false
+		}
+		f, _ := strconv.ParseFloat(strconv.FormatFloat(f64, 'g', -1, 32), 64)
+		return f, true
+	case int:
+		return float64(n), true
+	case int8:
+		return float64(n), true
+	case int16:
+		return float64(n), true
+	case int32:
+		return float64(n), true
+	case int64:
+		return float64(n), true
+	case uint:
+		return float64(n), true
+	case uint8:
+		return float64(n), true
+	case uint16:
+		return float64(n), true
+	case uint32:
+		return float64(n), true
+	case uint64:
+		return float64(n), true
+	case uintptr:
+		return float64(n), true
+	}
+	return 0, false
 }
 
 func formatNumber(f float64) string {

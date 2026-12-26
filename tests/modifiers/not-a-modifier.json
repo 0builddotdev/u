@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "md::hover:p=1 md::m=1 md:dark=1 :w=1 h:=1"}, "out": {"class": "md::hover:p md::m md:dark :w h:", "style": "--md-hover-p: 1; --md-m: 1; --md-dark: 1; --w: 1; --h: 1;"}}

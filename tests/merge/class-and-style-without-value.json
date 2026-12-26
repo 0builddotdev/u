@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"class": true, "style": true, "data-u": "p=4"}, "out": {"class": "p", "style": "--p: 4;"}}

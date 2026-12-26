@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": "bg=pink-55/50 color=beige-500/50 fill=pink-050"}, "out": {"class": "bg color fill", "style": "--bg: pink-55/50; --color: beige-500/50; --fill: var(--color-pink-50);"}}

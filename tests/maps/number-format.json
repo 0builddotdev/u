@@ -1,0 +1,1 @@
+{"tag": "p", "in": {"data-u": {"leading": 1.4, "p": 0.1, "m": -0.0, "gap": 1e-7, "w": 1e21}}, "out": {"class": "leading p m [gap] [w]", "style": "--leading: 1.4; --p: 0.1; --m: 0; --gap: 1e-7; --w: 1e+21;"}}
