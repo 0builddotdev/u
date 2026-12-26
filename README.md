@@ -10,17 +10,17 @@
 
 ## Install
 
-### PHP (`0build/u`)
+### PHP (`0builddotdev/u`)
 
 ```sh
-composer require 0build/u
+composer require 0builddotdev/u
 ```
 
 From a local clone:
 
 ```sh
 composer config repositories.u path ../u
-composer require 0build/u:@dev
+composer require 0builddotdev/u:@dev
 ```
 
 Without Composer, `require 'u/php/u.php';` loads `U\U`.
@@ -41,7 +41,7 @@ go mod edit -require=github.com/0builddotdev/u/go@v0.0.0 -replace=github.com/0bu
 
 ## Connect `u` to `ztml`
 
-### PHP (`0build/u`)
+### PHP (`0builddotdev/u`)
 
 ```php
 use U\U;

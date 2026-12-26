@@ -1,5 +1,5 @@
 {
-    "name": "0build/u",
+    "name": "0builddotdev/u",
     "description": "0build utility shorthand compiler and web component cls/stl formatter",
     "type": "library",
     "license": "MIT",
