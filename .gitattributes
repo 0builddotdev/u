@@ -1,0 +1,14 @@
+tests/** -text
+
+# Left out of the Composer dist archive.
+/.gitattributes   export-ignore
+/0build           export-ignore
+/0build.lock.json export-ignore
+/go               export-ignore
+/php/tests        export-ignore
+/php/u.php        export-ignore
+/SPEC.md          export-ignore
+/tables.json      export-ignore
+/tests            export-ignore
+/tools            export-ignore
+/VERSION          export-ignore

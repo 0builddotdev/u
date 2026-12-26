@@ -8,6 +8,37 @@
 - Zero drift: tables are generated from `https://0build.dev/registry` and verified against SHA-256 hashes in [0build.lock.json](0build.lock.json)
 - Independent: `u` knows nothing about ztml or any other template engine
 
+## Install
+
+### PHP (`0build/u`)
+
+```sh
+composer require 0build/u
+```
+
+From a local clone:
+
+```sh
+composer config repositories.u path ../u
+composer require 0build/u:@dev
+```
+
+Without Composer, `require 'u/php/u.php';` loads `U\U`.
+
+### Go (`github.com/0builddotdev/u/go`)
+
+```sh
+go get github.com/0builddotdev/u/go
+```
+
+(Tag Go releases as `go/v0.1.0` so `go get` finds the submodule.)
+
+From a local clone:
+
+```sh
+go mod edit -require=github.com/0builddotdev/u/go@v0.0.0 -replace=github.com/0builddotdev/u/go=../u/go
+```
+
 ## Connect `u` to `ztml`
 
 ### PHP (`0build/u`)
@@ -32,9 +63,14 @@ $views = new Views(
 );
 ```
 
-### Go (`module u`)
+### Go (`github.com/0builddotdev/u/go`)
 
 ```go
+import (
+	u "github.com/0builddotdev/u/go"
+	ztml "github.com/0builddotdev/ztml/go"
+)
+
 plugin := ztml.Plugin{
     On:      u.On,
     With:    u.With,

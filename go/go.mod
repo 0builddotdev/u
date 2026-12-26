@@ -1,3 +1,3 @@
-module u
+module github.com/0builddotdev/u/go
 
-go 1.27
+go 1.24

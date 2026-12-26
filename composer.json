@@ -4,12 +4,13 @@
     "type": "library",
     "license": "MIT",
     "keywords": ["0build", "css", "utilities", "templates"],
+    "homepage": "https://github.com/0builddotdev/u",
     "require": {
-        "php": "^8.5"
+        "php": "^8.1"
     },
     "autoload": {
         "psr-4": {
-            "U\\": "src/"
+            "U\\": "php/src/"
         }
     }
 }
